@@ -491,6 +491,21 @@ require('lazy').setup({
         --     i = { ['<c-enter>'] = 'to_fuzzy_refine' },
         --   },
         -- },
+        defaults = {
+          -- Telescope's defaults plus hidden files (e.g. `.github/`), still skipping `.git/`.
+          vimgrep_arguments = {
+            'rg',
+            '--color=never',
+            '--no-heading',
+            '--with-filename',
+            '--line-number',
+            '--column',
+            '--smart-case',
+            '--hidden',
+            '--glob',
+            '!**/.git/*',
+          },
+        },
         pickers = {
           find_files = {
             find_command = { 'rg', '--files', '--hidden', '-g', '!.git' },
