@@ -316,47 +316,6 @@ require('lazy').setup({
       { '<c-\\>', '<cmd><C-U>TmuxNavigatePrevious<cr>' },
     },
   },
-  {
-    'github/copilot.vim',
-    config = function()
-      -- Using `api.nvim_set_keymap' otherwise there's weird characters appended to suggestion. See https://github.com/orgs/community/discussions/11611
-      vim.api.nvim_set_keymap('i', '<C-o>', 'copilot#Accept()', { desc = 'Copilot Accept Suggestion', expr = true, silent = true, noremap = false })
-      -- vim.keymap.set('i', '<C-o>', 'copilot#Accept("")', { desc = 'Accept Copilot suggestion', expr = true, noremap = true, silent = true })
-      vim.api.nvim_set_keymap('i', '<C-p>', 'copilot#Dismiss()', { desc = 'Copilot Dismiss Suggestion', expr = true, silent = true, noremap = false })
-      vim.api.nvim_set_keymap('n', '<leader>od', 'copilot#Dismiss()', { desc = 'C[o]pilot [D]ismiss Suggestion', expr = true, silent = true, noremap = false })
-
-      vim.g.copilot_no_tab_map = true
-    end,
-  },
-  {
-    'CopilotC-Nvim/CopilotChat.nvim',
-    dependencies = {
-      { 'github/copilot.vim' }, -- or zbirenbaum/copilot.lua
-      { 'nvim-lua/plenary.nvim', branch = 'master' }, -- for curl, log and async functions
-    },
-    -- build = 'make tiktoken', -- Only on MacOS or Linux
-    opts = {
-      -- See Configuration section for options
-      mappings = {
-        close = {
-          normal = '',
-          insert = '',
-        },
-        reset = {
-          normal = '<leader>or',
-          insert = '',
-        },
-      },
-    },
-    -- See Commands section for default commands if you want to lazy load on them
-    keys = {
-      {
-        '<leader>oo',
-        '<cmd>CopilotChat<cr>',
-        desc = 'C[o]pilot [O]pen Window',
-      },
-    },
-  },
   -- NOTE: Plugins can also be added by using a table,
   -- with the first argument being the link and the following
   -- keys can be used to configure plugin behavior/loading/etc.
@@ -459,7 +418,6 @@ require('lazy').setup({
         { '<leader>h', group = '[H]arpoon' },
         { '<leader>b', group = '[B]uffer' },
         { '<leader>g', group = '[G]it' },
-        { '<leader>o', group = 'C[o]pilot' },
         { '<leader>c', group = '[C]opy' },
       },
     },

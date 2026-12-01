@@ -5,7 +5,6 @@ if [[ -e "/opt/homebrew/bin/brew" ]]; then
 	eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-export VOLTA_FEATURE_PNPM=1
 export VISUAL=nvim
 export EDITOR="$VISUAL"
 export LESS="--no-init --quit-if-one-screen --RAW-CONTROL-CHARS"
@@ -14,13 +13,12 @@ if [[ -e "/opt/homebrew/opt/libpq/bin" ]]; then
 	export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 fi
 
-if [[ -e "$HOME/.volta" ]]; then
-	export VOLTA_HOME="$HOME/.volta"
-	export PATH="$VOLTA_HOME/bin:$PATH"
-fi
-
 if [[ -e "/opt/nvim/" ]]; then
 	export PATH="$PATH:/opt/nvim/"
+fi
+
+if [[ -x "$HOME/.local/bin/mise" ]]; then
+	eval "$("$HOME/.local/bin/mise" activate zsh --shims)"
 fi
 
 export GPG_TTY=$(tty)
